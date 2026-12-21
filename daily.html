@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عبايات مناسبات - عبايات لين</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Tahoma, Arial, sans-serif; background-color: #EBD8DC; color: #4A3B3E; }
+        .top-promo-bar { background-color: #5E2A3A; color: #fff; text-align: center; padding: 9px; font-size: 14px; cursor: pointer; transition: 0.3s; }
+        .top-promo-bar:hover, .top-promo-bar:active { background-color: #854659; }
+        .header { background-color: #F4ECEE; display: flex; align-items: center; justify-content: space-between; padding: 15px 5%; flex-wrap: wrap; }
+        .logo img { width: 130px; height: auto; display: block; margin: 10px 25px 10px auto; transform: scale(1.4); }
+        .navbar { display: flex; gap: 15px; flex-wrap: wrap; }
+        .navbar a { background-color: #5E2A3A; color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 10px; font-size: 15px; font-weight: bold; transition: 0.3s; }
+        .navbar a:hover, .navbar a:active { background-color: #854659; }
+        .icons { display: flex; align-items: center; gap: 22px; font-size: 24px; }
+        .icons a { text-decoration: none; position: relative; color: #4A3B3E; display: inline-flex; align-items: center; }
+        .fav-count, .cart-count { position: absolute; top: -8px; right: -10px; background-color: #5E2A3A; color: #fff; font-size: 12px; font-weight: bold; width: 21px; height: 21px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .shop-section { max-width: 1150px; margin: 45px auto; padding: 0 20px; text-align: center; }
+        .shop-section h2 { color: #4A3B3E; font-size: 32px; margin-bottom: 35px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        @media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
+        .round-card { background-color: #F4ECEE; border-radius: 22px; padding: 25px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: 0.3s; }
+        .round-card:hover { transform: translateY(-5px); }
+        .round-card img { width: 100%; height: 240px; object-fit: cover; border-radius: 15px; margin-bottom: 15px; background-color: #EFE5E7; }
+        .round-card h3 { color: #4A3B3E; font-size: 20px; margin-bottom: 8px; }
+        .round-card .price { color: #5E2A3A; font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+        .size-box { width: 100%; padding: 10px 15px; border-radius: 20px; border: 1px solid #DFD2D5; background-color: #EFE5E7; color: #5C494C; font-size: 14px; text-align: center; margin-bottom: 15px; outline: none; cursor: pointer; }
+        .card-buttons { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .fav-btn { background-color: #EFE5E7; border: 1px solid #DFD2D5; border-radius: 50%; width: 42px; height: 42px; font-size: 18px; cursor: pointer; color: #8C7A7D; transition: 0.3s; }
+        .fav-btn:hover, .fav-btn.active { background-color: #5E2A3A; color: #fff; border-color: #5E2A3A; }
+        .cart-btn { flex: 1; background-color: #5E2A3A; color: #fff; border: none; border-radius: 25px; padding: 11px 15px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .cart-btn:hover, .cart-btn:active { background-color: #854659; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 999; }
+        .cart-overlay.show { display: block; }
+        .side-cart { position: fixed; top: 0; left: -380px; width: 350px; height: 100%; background-color: #F4ECEE; box-shadow: 2px 0 15px rgba(0,0,0,0.2); padding: 25px; z-index: 1000; transition: left 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .side-cart.open { left: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #DFD2D5; padding-bottom: 15px; }
+        .close-cart { background: none; border: none; font-size: 22px; cursor: pointer; color: #5E2A3A; }
+        .cart-items { flex: 1; overflow-y: auto; margin: 15px 0; text-align: right; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #DFD2D5; font-size: 14px; }
+        .cart-item img { width: 55px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid #DFD2D5; }
+        .cart-item-info { flex: 1; }
+        .qty-controls { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+        .qty-btn { background: #5E2A3A; color: #fff; border: none; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .remove-btn { background: #8C7A7D; color: #fff; border: none; border-radius: 5px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+        .remove-btn:hover { background: #5E2A3A; }
+        .cart-footer { border-top: 1px solid #DFD2D5; padding-top: 15px; text-align: center; }
+        .checkout-btn { display: block; width: 100%; background-color: #5E2A3A; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; margin-top: 10px; font-weight: bold; }
+        .checkout-btn:hover { background-color: #854659; }
+    </style>
+</head>
+<body>
+    <div class="top-promo-bar" onclick="copyCode()">خصم 15% لفترة محدودة ✨ استخدمي كود الخصم: <strong>LEEN</strong> | شحن مجاني للطلبات فوق 300 ر.س</div>
+    <header class="header">
+        <div class="logo"><img src="5796541296829732175_121 (2).png" alt="شعار لين للعبايات"></div>
+        <nav class="navbar">
+            <a href="مشروع المتجر عبايات لين.html">الرئيسية</a>
+            <a href="shop.html">عبايات</a>
+            <a href="collections.html">مجموعات</a>
+            <a href="new.html">جديدنا</a>
+            <a href="contact.html">تواصل معنا</a>
+        </nav>
+        <div class="icons">
+            <a href="search.html">🔍</a>
+            <a href="javascript:void(0)" onclick="toggleFav()">🤍<span id="favCount" class="fav-count">0</span></a>
+            <a href="payment.html">💳</a>
+            <a href="account.html">🧕</a>
+            <a href="javascript:void(0)" onclick="toggleCart()">🛒<span id="cartCount" class="cart-count">0</span></a>
+        </div>
+    </header>
+
+    <section class="shop-section">
+        <h2>عبايات مناسبات</h2>
+        <div class="cards-grid">
+            <div class="round-card">
+                <img id="img_occ1" src="صور عبايات 1/5802931512381479542_120.jpg" alt="عباية مناسبات مطرزة">
+                <h3>عباية مناسبات مطرزة</h3>
+                <p class="price">420 ر.س</p>
+                <select id="occ1" class="size-box">
+                    <option value="52">مقاس 52</option>
+                    <option value="54" selected>مقاس 54</option>
+                    <option value="56">مقاس 56</option>
+                    <option value="58">مقاس 58</option>
+                </select>
+                <div class="card-buttons">
+                    <button class="cart-btn" onclick="addAbaya('عباية مناسبات مطرزة', 420, 'img_occ1', 'occ1')">أضف للسلة</button>
+                    <button class="fav-btn" onclick="addFav(this, 'عباية مناسبات مطرزة', 420, 'img_occ1')">♡</button>
+                </div>
+            </div>
+
+            <div class="round-card">
+                <img id="img_occ2" src="صور عبايات 1/5800861024612192804_120.jpg" alt="عباية سهرة فاخرة">
+                <h3>عباية سهرة فاخرة</h3>
+                <p class="price">460 ر.س</p>
+                <select id="occ2" class="size-box">
+                    <option value="52">مقاس 52</option>
+                    <option value="54" selected>مقاس 54</option>
+                    <option value="56">مقاس 56</option>
+                    <option value="58">مقاس 58</option>
+                </select>
+                <div class="card-buttons">
+
+                    <button class="cart-btn" onclick="addAbaya('عباية سهرة فاخرة', 460, 'img_occ2', 'occ2')">أضف للسلة</button>
+                    <button class="fav-btn" onclick="addFav(this, 'عباية سهرة فاخرة', 460, 'img_occ2')">♡</button>
+                </div>
+            </div>
+
+            <div class="round-card">
+                <img id="img_occ3" src="صور عبايات 1/5802931512381479543_120.jpg" alt="عباية شك يدوي">
+                <h3>عباية شك يدوي</h3>
+                <p class="price">490 ر.س</p>
+                <select id="occ3" class="size-box">
+                    <option value="52">مقاس 52</option>
+                    <option value="54" selected>مقاس 54</option>
+                    <option value="56">مقاس 56</option>
+                    <option value="58">مقاس 58</option>
+                </select>
+                <div class="card-buttons">
+                    <button class="cart-btn" onclick="addAbaya('عباية شك يدوي', 490, 'img_occ3', 'occ3')">أضف للسلة</button>
+                    <button class="fav-btn" onclick="addFav(this, 'عباية شك يدوي', 490, 'img_occ3')">♡</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cartOverlay" class="cart-overlay" onclick="closeAllSidebars()"></div>
+
+    <div id="sideCart" class="side-cart">
+        <div class="cart-header">
+            <h3>سلة المشتريات 🛒</h3>
+            <button class="close-cart" onclick="closeAllSidebars()">✖</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <p><strong>المجموع: <span id="cartTotal">0</span> ر.س</strong></p>
+            <a href="payment.html" class="checkout-btn">إتمام الطلب</a>
+        </div>
+    </div>
+
+    <div id="sideFav" class="side-cart">
+        <div class="cart-header">
+            <h3>المفضلة 🤍</h3>
+            <button class="close-cart" onclick="closeAllSidebars()">✖</button>
+</div>
+        <div id="favItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <a href="favorites.html" class="checkout-btn">صفحة المفضلة الكاملة</a>
+        </div>
+    </div>
+
+    <script>
+        var cart = [];
+        var favorites = [];
+
+        try {
+            var savedCart = JSON.parse(localStorage.getItem('leenCart'));
+            if (Array.isArray(savedCart)) cart = savedCart;
+            var savedFav = JSON.parse(localStorage.getItem('leenFavorites'));
+            if (Array.isArray(savedFav)) favorites = savedFav;
+        } catch (e) {
+            localStorage.removeItem('leenCart');
+            localStorage.removeItem('leenFavorites');
+        }
+
+        function copyCode() {
+            if (navigator.clipboard) navigator.clipboard.writeText('LEEN');
+            alert('تم نسخ كود الخصم (LEEN) بنجاح! ✨');
+        }
+
+        function closeAllSidebars() {
+            document.getElementById('sideCart').classList.remove('open');
+            document.getElementById('sideFav').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('show');
+        }
+
+        function toggleCart() {
+            var isOpen = document.getElementById('sideCart').classList.contains('open');
+            closeAllSidebars();
+            if (!isOpen) {
+                document.getElementById('sideCart').classList.add('open');
+                document.getElementById('cartOverlay').classList.add('show');
+            }
+        }
+
+        function toggleFav() {
+            var isOpen = document.getElementById('sideFav').classList.contains('open');
+            closeAllSidebars();
+            if (!isOpen) {
+                document.getElementById('sideFav').classList.add('open');
+                document.getElementById('cartOverlay').classList.add('show');
+            }
+        }
+
+        function addAbaya(name, price, imgId, sizeId) {
+            var sizeEl = document.getElementById(sizeId);
+            var size = sizeEl ? sizeEl.value : '54';
+            var imgEl = document.getElementById(imgId);
+            var image = imgEl ? imgEl.getAttribute('src') : '';
+            var found = false;
+
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].name === name && cart[i].size === size) {
+                    cart[i].qty = (Number(cart[i].qty) || 1) + 1;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                cart.push({ name: name, price: Number(price), image: image, size: size, qty: 1 });
+            }
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateAllUI();
+            closeAllSidebars();
+            document.getElementById('sideCart').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty = (Number(cart[index].qty) || 1) + delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateAllUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateAllUI();
+        }
+
+        function addFav(btn, name, price, imgId) {
+            btn.classList.add('active');
+            btn.innerText = '♥';
+            var imgEl = document.getElementById(imgId);
+            var image = imgEl ? imgEl.getAttribute('src') : '';
+            var exists = favorites.some(function(item) { return item.name === name; });
+            if (!exists) {
+                favorites.push({ name: name, price: Number(price), image: image });
+                localStorage.setItem('leenFavorites', JSON.stringify(favorites));
+            }
+            updateAllUI();
+            closeAllSidebars();
+            document.getElementById('sideFav').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function removeFromFav(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem('leenFavorites', JSON.stringify(favorites));
+            updateAllUI();
+        }
+
+        function moveFavToCart(index) {
+            var item = favorites[index];
+            cart.push({ name: item.name, price: Number(item.price), image: item.image, size: '54', qty: 1 });
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateAllUI();
+            closeAllSidebars();
+            document.getElementById('sideCart').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function updateAllUI() {
+            var totalQty = 0;
+            var total = 0;
+            for (var k = 0; k < cart.length; k++) {
+                var q = Number(cart[k].qty) || 1;
+                totalQty += q;
+                total += (Number(cart[k].price) || 0) * q;
+            }
+            var cartCountEl = document.getElementById('cartCount');
+            var favCountEl = document.getElementById('favCount');
+            if (cartCountEl) cartCountEl.innerText = totalQty;
+            if (favCountEl) favCountEl.innerText = favorites.length;
+
+            var cartDiv = document.getElementById('cartItems');
+            var totalSpan = document.getElementById('cartTotal');
+            if (cartDiv && totalSpan) {
+                if (cart.length === 0) {
+                    cartDiv.innerHTML = '<p style="text-align:center; color:#888;">السلة فارغة حالياً</p>';
+                    totalSpan.innerText = '0';
+                } else {
+                    var cHtml = '';
+                    for (var i = 0; i < cart.length; i++) {
+                        var qItem = Number(cart[i].qty) || 1;
+                        var imgTag = cart[i].image ? '<img src="' + cart[i].image + '" onerror="this.style.display=\'none\'">' : '';
+                        cHtml += '<div class="cart-item">' + imgTag +
+                                 '<div class="cart-item-info"><strong>' + cart[i].name + '</strong><br>' +
+                                 '<small>مقاس ' + cart[i].size + ' - ' + cart[i].price + ' ر.س</small>' +
+                                 '<div class="qty-controls">' +
+                                 '<button class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button> ' +
+                                 '<strong>' + qItem + '</strong> ' +
+                                 '<button class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button></div></div>' +
+                                 '<button class="remove-btn" onclick="removeFromCart(' + i + ')">حذف</button></div>';
+                    }
+                    cartDiv.innerHTML = cHtml;
+                    totalSpan.innerText = total;
+                }
+            }
+
+            var favDiv = document.getElementById('favItems');
+            if (favDiv) {
+                if (favorites.length === 0) {
+                    favDiv.innerHTML = '<p style="text-align:center; color:#888;">المفضلة فارغة حالياً</p>';
+                } else {
+                    var fHtml = '';
+                    for (var j = 0; j < favorites.length; j++) {
+                        var fImg = favorites[j].image ? '<img src="' + favorites[j].image + '" onerror="this.style.display=\'none\'">' : '';
+                        fHtml += '<div class="cart-item">' + fImg +
+                                 '<div class="cart-item-info"><strong>' + favorites[j].name + '</strong><br>' +
+                                 '<small>' + favorites[j].price + ' ر.س</small><br>' +
+                                 '<button class="qty-btn" style="width:auto; padding:2px 8px; margin-top:4px; font-size:12px;" onclick="moveFavToCart(' + j + ')">أضف للسلة</button></div>' +
+                                 '<button class="remove-btn" onclick="removeFromFav(' + j + ')">حذف</button></div>';
+                    }
+
+                    favDiv.innerHTML = fHtml;
+                }
+            }
+        }
+        updateAllUI();
+    </script>
+</body>
+</html>
+			

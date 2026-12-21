@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تشكيلة العبايات - عبايات لين</title>
+    <link rel="stylesheet" href="عبايات لين.css">
+    <style>
+        .shop-section {
+            max-width: 1350px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .shop-section h2 {
+            color: #5E2A3A;
+            font-size: 28px;
+            margin-bottom: 35px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 28px;
+        }
+        .round-card {
+            background-color: #ffffff;
+            border: 1px solid #F8E1E7;
+            border-radius: 26px;
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(94, 42, 58, 0.07);
+            transition: transform 0.3s ease;
+        }
+        .round-card:hover {
+            transform: translateY(-5px);
+        }
+        .round-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+        .round-card h3 {
+            color: #5E2A3A;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+        .round-card .price {
+            color: #666;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+        .size-box {
+            width: 100%;
+            padding: 9px;
+            margin-bottom: 14px;
+            border: 1px solid #e5d1d7;
+            border-radius: 16px;
+            color: #5E2A3A;
+            background-color: #fffcfd;
+            text-align: center;
+            outline: none;
+        }
+        .card-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .cart-btn {
+            flex: 3;
+            padding: 11px;
+            background-color: #5E2A3A;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .cart-btn:hover {
+            background-color: #854659 !important;
+        }
+        .cart-btn:active {
+            background-color: #a36477 !important;
+        }
+        .fav-btn {
+            flex: 1;
+            padding: 11px;
+            background-color: #fdf2f5;
+            border: 1px solid #e5d1d7;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .fav-btn:hover {
+            background-color: #f7dce3 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-promo-bar">
+    خصم 15% لفترة محدودة ✨ استخدمي كود الخصم: LEEN | شحن مجاني للطلبات فوق 300 ر.س
+</div>
+
+<header class="header">
+    <div class="logo">
+            <img src="5796541296829732175_121 (2).png" style="width: 140px; height: auto; display: block; margin: 25px auto; transform: scale(2.8);" alt="شعار لين للعبايات">
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="مشروع المتجر عبايات لين.html">الرئيسية</a>
+        <a href="shop.html">عبايات</a>
+        <a href="collections.html">مجموعات</a>
+        <a href="new.html">جديدنا</a>
+        <a href="contact.html">تواصل معنا</a>
+    </nav>
+
+    <div class="icons">
+        <a href="search.html" title="بحث">🔍</a>
+        <a href="favorites.html" class="fav-icon-box" title="المفضلة">
+    🤍
+    <span id="favCount" class="fav-count">0</span>
+</a>
+        <a href="payment.html" title="الدفع">💳</a>
+        <a href="account.html" title="حسابي">🧕</a>
+        <a href="javascript:void(0)" class="cart-icon-box" onclick="toggleCart()" title="السلة">
+            🛒
+            <span id="cartCount" class="cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="shop-section">
+    <h2>عبايات فاخرة</h2>
+
+    <div class="cards-grid">
+        <!-- عباية فاخرة 1 -->
+        <div class="round-card">
+            <img id="img_lux1" src="صور عبايات 1/5805183312195162761_120.jpg" alt="عباية حرير ملكي">
+            <h3>عباية حرير ملكي</h3>
+            <p class="price">550 ر.س</p>
+            <select id="size1" class="size-box">
+                <option value="52">مقاس 52</option>
+                <option value="54" selected>مقاس 54</option>
+                <option value="56">مقاس 56</option>
+                <option value="58">مقاس 58</option>
+            </select>
+            <div class="card-buttons">
+                <button class="cart-btn" onclick="addAbaya('عباية حرير ملكي', '550', 'size1', 'img_lux1')">أضف للسلة</button>
+                <button class="fav-btn" onclick="addFav(this, 'عباية حرير ملكي', '550', 'img_lux1')">♡</button>
+            </div>
+        </div>
+
+        <!-- عباية فاخرة 2 -->
+        <div class="round-card">
+            <img id="img_lux2" src="صور عبايات 1/5805183312195162758_109.jpg" alt="عباية مخمل بتطريز ذهبي">
+            <h3>عباية مخمل بتطريز ذهبي</h3>
+            <p class="price">620 ر.س</p>
+            <select id="size2" class="size-box">
+                <option value="52">مقاس 52</option>
+                <option value="54" selected>مقاس 54</option>
+                <option value="56">مقاس 56</option>
+                <option value="58">مقاس 58</option>
+            </select>
+            <div class="card-buttons">
+                <button class="cart-btn" onclick="addAbaya('عباية مخمل بتطريز ذهبي', '620', 'size2', 'img_lux2')">أضف للسلة</button>
+                <button class="fav-btn" onclick="addFav(this, 'عباية مخمل بتطريز ذهبي', '620', 'img_lux2')">♡</button>
+            </div>
+        </div>
+
+        <!-- عباية فاخرة 3 -->
+        <div class="round-card">
+            <img id="img_lux3" src="صور عبايات 1/5805183312195162760_120.jpg" alt="عباية كريب فرنسي فاخر">
+            <h3>عباية كريب فرنسي فاخر</h3>
+            <p class="price">590 ر.س</p>
+            <select id="size3" class="size-box">
+                <option value="52">مقاس 52</option>
+                <option value="54" selected>مقاس 54</option>
+                <option value="56">مقاس 56</option>
+                <option value="58">مقاس 58</option>
+            </select>
+            <div class="card-buttons">
+                <button class="cart-btn" onclick="addAbaya('عباية كريب فرنسي فاخر', '590', 'size3', 'img_lux3')">أضف للسلة</button>
+                <button class="fav-btn" onclick="addFav(this, 'عباية كريب فرنسي فاخر', '590', 'img_lux3')">♡</button>
+            </div>
+        </div>
+
+        <!-- عباية فاخرة 4 -->
+        <div class="round-card">
+            <img id="img_lux4" src="صور عبايات 1/5805183312195162759_109.jpg" alt="عباية تفتة ملكية فاخرة">
+            <h3>عباية تفتة ملكية فاخرة</h3>
+            <p class="price">650 ر.س</p>
+            <select id="size4" class="size-box">
+                <option value="52">مقاس 52</option>
+                <option value="54" selected>مقاس 54</option>
+                <option value="56">مقاس 56</option>
+                <option value="58">مقاس 58</option>
+            </select>
+            <div class="card-buttons">
+                <button class="cart-btn" onclick="addAbaya('عباية تفتة ملكية فاخرة', '650', 'size4', 'img_lux4')">أضف للسلة</button>
+                <button class="fav-btn" onclick="addFav(this, 'عباية تفتة ملكية فاخرة', '650', 'img_lux4')">♡</button>
+            </div>
+        </div>
+    </div>
+</section>
+<div id="sideCart" class="side-cart">
+    <div class="cart-header">
+        <h3>سلة المشتريات</h3>
+        <span class="close-cart" onclick="toggleCart()">×</span>
+    </div>
+    <div id="cartItems" class="cart-items">
+        <p class="empty-msg">السلة فارغة حالياً</p>
+    </div>
+    <div class="cart-footer">
+        <div class="total-row">
+            <span>المجموع:</span>
+            <span id="cartTotal">0 ر.س</span>
+        </div>
+        <button class="checkout-btn" onclick="window.location.href='payment.html'">إتمام الطلب</button>
+    </div>
+</div>
+
+<div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('leenCart')) || [];
+let favorites = JSON.parse(localStorage.getItem('leenFavorites')) || [];
+
+updateCartUI();
+
+function toggleCart() {
+    document.getElementById('sideCart').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('show');
+}
+
+function addAbaya(name, price, sizeId, imgId) {
+    const size = document.getElementById(sizeId).value;
+    const imgElement = document.getElementById(imgId);
+    const image = imgElement ? imgElement.src : imgId;
+    cart.push({ name: name + ' - مقاس ' + size, price: Number(price), image: image });
+    localStorage.setItem('leenCart', JSON.stringify(cart));
+    updateCartUI();
+    document.getElementById('sideCart').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+}
+
+function addFav(btn, name, price, imgId) {
+    const imgElement = document.getElementById(imgId);
+    const image = imgElement ? imgElement.src : imgId;
+    favorites.push({ name: name, price: Number(price), image: image });
+    localStorage.setItem('leenFavorites', JSON.stringify(favorites));
+    window.location.href = 'favorites.html';
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('leenCart', JSON.stringify(cart));
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const cartItemsDiv = document.getElementById('cartItems');
+    const cartTotalSpan = document.getElementById('cartTotal');
+    const cartCountSpan = document.getElementById('cartCount');
+
+    if (cartCountSpan) {
+        cartCountSpan.innerText = cart.length;
+    }
+
+    if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p class="empty-msg">السلة فارغة حالياً</p>';
+        cartTotalSpan.innerText = '0 ر.س';
+        return;
+    }
+
+    let html = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price;
+        html += `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="item-details">
+                    <h4>${item.name}</h4>
+                    <p>${item.price} ر.س</p>
+                </div>
+                <button class="remove-btn" onclick="removeFromCart(${index})">حذف</button>
+            </div>
+        `;
+    });
+
+    cartItemsDiv.innerHTML = html;
+    cartTotalSpan.innerText = total + ' ر.س';
+}
+</script>
+<script>
+document.getElementById('favCount').innerText = (JSON.parse(localStorage.getItem('leenFavorites')) || []).length;
+</script>
+</body>
+</html>

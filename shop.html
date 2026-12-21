@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البحث - عبايات لين</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Tahoma, Arial, sans-serif; background-color: #EBD8DC; color: #4A3B3E; }
+        .top-promo-bar { background-color: #5E2A3A; color: #fff; text-align: center; padding: 9px; font-size: 14px; cursor: pointer; }
+        .header { background-color: #F4ECEE; display: flex; align-items: center; justify-content: space-between; padding: 15px 5%; flex-wrap: wrap; }
+        .logo img { width: 115px !important; height: auto !important; display: block; margin: 5px 15px; transform: scale(1.15) !important; }
+        .navbar { display: flex; gap: 15px; flex-wrap: wrap; }
+        .navbar a { background-color: #5E2A3A; color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 10px; font-size: 15px; font-weight: bold; }
+        .navbar a:hover { background-color: #854659; }
+        .icons { display: flex; align-items: center; gap: 22px; font-size: 24px; }
+        .icons a { text-decoration: none; position: relative; color: #4A3B3E; }
+        .fav-count, .cart-count { position: absolute; top: -8px; right: -10px; background-color: #5E2A3A; color: #fff; font-size: 12px; font-weight: bold; width: 21px; height: 21px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .search-section { max-width: 1200px; margin: 40px auto; padding: 0 20px; text-align: center; }
+        .search-section h2 { font-size: 30px; margin-bottom: 25px; }
+        .search-box { display: flex; justify-content: center; gap: 12px; max-width: 600px; margin: 0 auto 35px; }
+        .search-box input { flex: 1; padding: 12px 20px; border-radius: 25px; border: 1px solid #DFD2D5; background-color: #F4ECEE; font-size: 15px; outline: none; }
+        .search-box button { background-color: #5E2A3A; color: #fff; border: none; padding: 12px 28px; border-radius: 25px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+        @media (max-width: 1024px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .results-grid { grid-template-columns: 1fr; } }
+        .round-card { background-color: #F4ECEE; border-radius: 22px; padding: 20px 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .round-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 15px; margin-bottom: 12px; background-color: #EFE5E7; }
+        .round-card h3 { font-size: 19px; margin-bottom: 8px; }
+        .round-card .price { color: #5E2A3A; font-size: 17px; font-weight: bold; margin-bottom: 15px; }
+        .card-buttons { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .fav-btn { background-color: #EFE5E7; border: 1px solid #DFD2D5; border-radius: 50%; width: 42px; height: 42px; font-size: 18px; cursor: pointer; color: #8C7A7D; }
+        .fav-btn.active, .fav-btn:hover { background-color: #5E2A3A; color: #fff; }
+        .cart-btn { flex: 1; background-color: #5E2A3A; color: #fff; border: none; border-radius: 25px; padding: 11px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 999; }
+        .cart-overlay.show { display: block; }
+        .side-cart { position: fixed; top: 0; left: -380px; width: 350px; height: 100%; background-color: #F4ECEE; padding: 25px; z-index: 1000; transition: left 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .side-cart.open { left: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #DFD2D5; padding-bottom: 15px; }
+        .close-cart { background: none; border: none; font-size: 22px; cursor: pointer; color: #5E2A3A; }
+        .cart-items { flex: 1; overflow-y: auto; margin: 15px 0; text-align: right; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #DFD2D5; font-size: 14px; }
+        .cart-item img { width: 55px; height: 68px; object-fit: cover; border-radius: 8px; }
+        .cart-item-info { flex: 1; }
+        .qty-btn { background: #5E2A3A; color: #fff; border: none; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; }
+        .remove-btn { background: #8C7A7D; color: #fff; border: none; border-radius: 5px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+        .cart-footer { border-top: 1px solid #DFD2D5; padding-top: 15px; text-align: center; }
+        .checkout-btn { display: block; width: 100%; background-color: #5E2A3A; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="top-promo-bar" onclick="copyCode()">خصم 15% لفترة محدودة ✨ استخدمي كود الخصم: <strong>LEEN</strong> | شحن مجاني للطلبات فوق 300 ر.س</div>
+    <header class="header">
+        <div class="logo"><img src="5796541296829732175_121 (2).png" alt="شعار لين للعبايات"></div>
+        <nav class="navbar">
+            <a href="مشروع المتجر عبايات لين.html">الرئيسية</a>
+            <a href="shop.html">عبايات</a>
+            <a href="collections.html">مجموعات</a>
+            <a href="new.html">جديدنا</a>
+            <a href="contact.html">تواصل معنا</a>
+        </nav>
+        <div class="icons">
+            <a href="search.html">🔍</a>
+            <a href="javascript:void(0)" onclick="toggleFav()">🤍<span id="favCount" class="fav-count">0</span></a>
+            <a href="payment.html">💳</a>
+            <a href="account.html">🧕</a>
+            <a href="javascript:void(0)" onclick="toggleCart()">🛒<span id="cartCount" class="cart-count">0</span></a>
+        </div>
+    </header>
+	<section class="search-section">
+        <h2>ابحثي عن عبايتك المفضلة 🔍</h2>
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterAbayas()" placeholder="اكتبي اسم العباية (مثلاً: كلاسيك، مطرزة، فاخرة...)">
+            <button onclick="filterAbayas()">بحث</button>
+        </div>
+
+        <div id="resultsGrid" class="results-grid">
+            <!-- عباية 1 -->
+            <div class="round-card" data-name="عباية سوداء كلاسيك">
+                <img id="s_img1" src="العبايات/5782998289987866961_121.jpg" alt="عباية سوداء كلاسيك">
+                <h3>عباية سوداء كلاسيك</h3>
+                <p class="price">280 ر.س</p>
+                <div class="card-buttons">
+                    <button class="cart-btn" onclick="addToCart('عباية سوداء كلاسيك', 280, 's_img1')">أضف للسلة</button>
+                    <button class="fav-btn" onclick="addToFav(this, 'عباية سوداء كلاسيك', 280, 's_img1')">♡</button>
+                </div>
+            </div>
+
+            <!-- عباية 2 -->
+            <div class="round-card" data-name="عباية مطرزة">
+                <img id="s_img2" src="صور عبايات 1/5805183312195162900_120.jpg" alt="عباية مطرزة">
+                <h3>عباية مطرزة</h3>
+                <p class="price">350 ر.س</p>
+                <div class="card-buttons">
+                    <button class="cart-btn" onclick="addToCart('عباية مطرزة', 350, 's_img2')">أضف للسلة</button>
+                    <button class="fav-btn" onclick="addToFav(this, 'عباية مطرزة', 350, 's_img2')">♡</button>
+                </div>
+            </div>
+
+            <!-- عباية 3 -->
+            <div class="round-card" data-name="عباية فاخرة">
+                <img id="s_img3" src="صور عبايات 1/5805183312195162903_120.jpg" alt="عباية فاخرة">
+                <h3>عباية فاخرة</h3>
+                <p class="price">399 ر.س</p>
+                <div class="card-buttons">
+                    <button class="cart-btn" onclick="addToCart('عباية فاخرة', 399, 's_img3')">أضف للسلة</button>
+                    <button class="fav-btn" onclick="addToFav(this, 'عباية فاخرة', 399, 's_img3')">♡</button>
+                </div>
+            </div>
+
+            <!-- عباية 4 -->
+            <div class="round-card" data-name="عباية ناعمة">
+                <img id="s_img4" src="العبايات/5796541296829732492_120.jpg" alt="عباية ناعمة">
+                <h3>عباية ناعمة</h3>
+                <p class="price">295 ر.س</p>
+                <div class="card-buttons">
+                    <button class="cart-btn" onclick="addToCart('عباية ناعمة', 295, 's_img4')">أضف للسلة</button>
+                    <button class="fav-btn" onclick="addToFav(this, 'عباية ناعمة', 295, 's_img4')">♡</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cartOverlay" class="cart-overlay" onclick="closeAllSidebars()"></div>
+
+    <div id="sideCart" class="side-cart">
+        <div class="cart-header">
+            <h3>سلة المشتريات 🛒</h3>
+            <button class="close-cart" onclick="closeAllSidebars()">✖</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <p><strong>المجموع: <span id="cartTotal">0</span> ر.س</strong></p>
+            <a href="payment.html" class="checkout-btn">إتمام الطلب</a>
+        </div>
+    </div>
+
+    <div id="sideFav" class="side-cart">
+        <div class="cart-header">
+            <h3>المفضلة 🤍</h3>
+            <button class="close-cart" onclick="closeAllSidebars()">✖</button>
+        </div>
+        <div id="favItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <a href="favorites.html" class="checkout-btn">صفحة المفضلة الكاملة</a>
+        </div>
+    </div>
+
+    <script>
+        var cart = [];
+        var favorites = [];
+        try {
+            var c = JSON.parse(localStorage.getItem('leenCart'));
+            if (Array.isArray(c)) cart = c;
+            var f = JSON.parse(localStorage.getItem('leenFavorites'));
+            if (Array.isArray(f)) favorites = f;
+        } catch (e) {
+            localStorage.removeItem('leenCart');
+            localStorage.removeItem('leenFavorites');
+        }
+
+        function filterAbayas() {
+            var q = document.getElementById('searchInput').value.trim();
+            var cards = document.querySelectorAll('#resultsGrid .round-card');
+            for (var i = 0; i < cards.length; i++) {
+                var name = cards[i].getAttribute('data-name');
+                cards[i].style.display = (name.indexOf(q) !== -1) ? 'block' : 'none';
+            }
+        }
+
+        function closeAllSidebars() {
+            document.getElementById('sideCart').classList.remove('open');
+            document.getElementById('sideFav').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('show');
+        }
+
+        function toggleCart() {
+            var isOpen = document.getElementById('sideCart').classList.contains('open');
+            closeAllSidebars();
+            if (!isOpen) {
+                document.getElementById('sideCart').classList.add('open');
+                document.getElementById('cartOverlay').classList.add('show');
+            }
+        }
+
+        function toggleFav() {
+            var isOpen = document.getElementById('sideFav').classList.contains('open');
+            closeAllSidebars();
+            if (!isOpen) {
+                document.getElementById('sideFav').classList.add('open');
+                document.getElementById('cartOverlay').classList.add('show');
+            }
+        }
+
+        function addToCart(name, price, imgId) {
+            var imgEl = document.getElementById(imgId);
+            var image = imgEl ? imgEl.getAttribute('src') : '';
+            var found = false;
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].name === name) {
+                    cart[i].qty = (Number(cart[i].qty) || 1) + 1;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                cart.push({ name: name, price: Number(price), image: image, size: '54', qty: 1 });
+            }
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateUI();
+            closeAllSidebars();
+            document.getElementById('sideCart').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty = (Number(cart[index].qty) || 1) + delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateUI();
+        }
+
+        function addToFav(btn, name, price, imgId) {
+            btn.classList.add('active');
+            btn.innerText = '♥';
+            var imgEl = document.getElementById(imgId);
+            var image = imgEl ? imgEl.getAttribute('src') : '';
+            var exists = favorites.some(function(f) { return f.name === name; });
+            if (!exists) {
+                favorites.push({ name: name, price: Number(price), image: image });
+                localStorage.setItem('leenFavorites', JSON.stringify(favorites));
+            }
+            updateUI();
+            closeAllSidebars();
+            document.getElementById('sideFav').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function removeFromFav(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem('leenFavorites', JSON.stringify(favorites));
+            updateUI();
+        }
+
+        function moveFavToCart(index) {
+            var item = favorites[index];
+            cart.push({ name: item.name, price: Number(item.price), image: item.image, size: '54', qty: 1 });
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateUI();
+            closeAllSidebars();
+            document.getElementById('sideCart').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function copyCode() {
+            if (navigator.clipboard) navigator.clipboard.writeText('LEEN');
+            alert('تم نسخ كود الخصم (LEEN) بنجاح! ✨');
+        }
+
+        function updateUI() {
+            var totalQty = 0;
+            var total = 0;
+            for (var k = 0; k < cart.length; k++) {
+                var q = Number(cart[k].qty) || 1;
+                totalQty += q;
+                total += (Number(cart[k].price) || 0) * q;
+            }
+            document.getElementById('cartCount').innerText = totalQty;
+            document.getElementById('favCount').innerText = favorites.length;
+
+            var div = document.getElementById('cartItems');
+            var totalSpan = document.getElementById('cartTotal');
+            if (cart.length === 0) {
+                div.innerHTML = '<p style="text-align:center; color:#888;">السلة فارغة حالياً</p>';
+                totalSpan.innerText = '0';
+            } else {
+                var html = '';
+                for (var i = 0; i < cart.length; i++) {
+                    var qItem = Number(cart[i].qty) || 1;
+                    var imgTag = cart[i].image ? '<img src="' + cart[i].image + '" onerror="this.style.display=\'none\'">' : '';
+                    html += '<div class="cart-item">' + imgTag +
+                            '<div class="cart-item-info"><strong>' + cart[i].name + '</strong><br>' +
+                            '<small>' + cart[i].price + ' ر.س</small>' +
+                      '<div class="qty-controls">' +
+                            '<button class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button> ' +
+                            '<strong>' + qItem + '</strong> ' +
+                            '<button class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button></div></div>' +
+                            '<button class="remove-btn" onclick="removeFromCart(' + i + ')">حذف</button></div>';
+                }
+                div.innerHTML = html;
+                totalSpan.innerText = total;
+            }
+            var favDiv = document.getElementById('favItems');
+            if (favorites.length === 0) {
+                favDiv.innerHTML = '<p style="text-align:center; color:#888;">المفضلة فارغة حالياً</p>';
+            } else {
+                var fHtml = '';
+                for (var j = 0; j < favorites.length; j++) {
+                    var fImg = favorites[j].image ? '<img src="' + favorites[j].image + '" onerror="this.style.display=\'none\'">' : '';
+                    fHtml += '<div class="cart-item">' + fImg +
+                             '<div class="cart-item-info"><strong>' + favorites[j].name + '</strong><br>' +
+                             '<small>' + favorites[j].price + ' ر.س</small><br>' +
+                             '<button class="qty-btn" style="width:auto; padding:2px 8px; margin-top:4px; font-size:12px;" onclick="moveFavToCart(' + j + ')">أضف للسلة</button></div>' +
+                             '<button class="remove-btn" onclick="removeFromFav(' + j + ')">حذف</button></div>';
+                }
+                favDiv.innerHTML = fHtml;
+            }
+        }
+        updateUI();
+    </script>
+</body>
+</html>
+						

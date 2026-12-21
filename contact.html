@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - عبايات لين</title>
+    <link rel="stylesheet" href="عبايات لين.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Tahoma, Arial, sans-serif; background-color: #EBD8DC; color: #4A3B3E; }
+        .top-promo-bar { background-color: #3B2D30; color: #fff; text-align: center; padding: 9px; font-size: 14px; cursor: pointer; transition: 0.3s; }
+        .top-promo-bar:hover { background-color: #5E2A3A; }
+        .header { background-color: #F4ECEE; display: flex; align-items: center; justify-content: space-between; padding: 15px 5%; flex-wrap: wrap; }
+        .logo img { width: 130px; height: auto; display: block; margin: 15px 35px 15px auto; transform: scale(2.1); }
+        .navbar { display: flex; gap: 15px; flex-wrap: wrap; }
+        .navbar a { background-color: #6B585B; color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 10px; font-size: 15px; font-weight: bold; transition: 0.3s; }
+        .navbar a:hover, .navbar a:active { background-color: #5E2A3A; }
+        .icons { display: flex; align-items: center; gap: 22px; font-size: 24px; }
+        .icons a { text-decoration: none; position: relative; color: #4A3B3E; display: inline-flex; align-items: center; }
+        .fav-count, .cart-count { position: absolute; top: -8px; right: -10px; background-color: #3B2D30; color: #fff; font-size: 12px; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .contact-section { max-width: 1050px; margin: 45px auto; padding: 0 20px; text-align: center; }
+        .contact-section h2 { font-size: 32px; color: #4A3B3E; margin-bottom: 10px; }
+        .contact-section p.subtitle { color: #6B585B; font-size: 16px; margin-bottom: 35px; }
+        .contact-grid { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+        .contact-card { background-color: #F4ECEE; border-radius: 22px; padding: 30px 25px; flex: 1; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); text-align: right; }
+        .contact-card h3 { color: #5E2A3A; font-size: 22px; margin-bottom: 20px; border-bottom: 1px solid #DFD2D5; padding-bottom: 10px; }
+        .info-item { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 16px; color: #4A3B3E; background-color: #EFE5E7; padding: 12px 15px; border-radius: 14px; }
+        .info-item span.icon { font-size: 22px; }
+        .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .social-links a { flex: 1; min-width: 130px; text-align: center; background-color: #5E2A3A; color: #fff; text-decoration: none; padding: 10px 15px; border-radius: 12px; font-size: 14px; font-weight: bold; transition: 0.3s; }
+        .social-links a:hover, .social-links a:active { background-color: #854659; }
+        .form-input { width: 100%; padding: 12px 15px; margin-bottom: 15px; border-radius: 14px; border: 1px solid #DFD2D5; background-color: #EFE5E7; color: #4A3B3E; font-size: 15px; outline: none; font-family: inherit; }
+        .send-btn { width: 100%; background-color: #5E2A3A; color: #fff; border: none; border-radius: 25px; padding: 13px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .send-btn:hover, .send-btn:active { background-color: #854659; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 999; }
+        .cart-overlay.show { display: block; }
+        .side-cart { position: fixed; top: 0; left: -380px; width: 350px; height: 100%; background-color: #F4ECEE; box-shadow: 2px 0 15px rgba(0,0,0,0.2); padding: 25px; z-index: 1000; transition: left 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .side-cart.open { left: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #DFD2D5; padding-bottom: 15px; }
+        .close-cart { background: none; border: none; font-size: 22px; cursor: pointer; color: #5E2A3A; }
+        .cart-items { flex: 1; overflow-y: auto; margin: 15px 0; text-align: right; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #DFD2D5; font-size: 14px; }
+        .remove-btn { background: #5E2A3A; color: #fff; border: none; border-radius: 5px; padding: 4px 8px; cursor: pointer; }
+        .cart-footer { border-top: 1px solid #DFD2D5; padding-top: 15px; text-align: center; }
+        .checkout-btn { display: block; width: 100%; background-color: #5E2A3A; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; margin-top: 10px; font-weight: bold; }
+        .checkout-btn:hover { background-color: #854659; }
+    </style>
+</head>
+<body>
+    <div class="top-promo-bar" onclick="copyCode()">خصم 15% لفترة محدودة ✨ استخدمي كود الخصم: <strong>LEEN</strong> | شحن مجاني للطلبات فوق 300 ر.س</div>
+    <header class="header">
+        <div class="logo"><img src="5796541296829732175_121 (2).png" alt="شعار لين للعبايات"></div>
+        <nav class="navbar">
+            <a href="مشروع المتجر عبايات لين.html">الرئيسية</a>
+            <a href="shop.html">عبايات</a>
+            <a href="collections.html">مجموعات</a>
+            <a href="new.html">جديدنا</a>
+            <a href="contact.html">تواصل معنا</a>
+        </nav>
+        <div class="icons">
+            <a href="search.html">🔍</a>
+            <a href="favorites.html">🤍<span id="favCount" class="fav-count">0</span></a>
+            <a href="payment.html">💳</a>
+            <a href="account.html">🧕</a>
+            <a href="javascript:void(0)" onclick="toggleCart()">🛒<span id="cartCount" class="cart-count">0</span></a>
+        </div>
+		<section class="contact-section">
+        <h2>تواصل معنا</h2>
+        <p class="subtitle">يسعدنا تواصلكِ واستفساراتكِ في متجر عبايات لين ✨</p>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>بيانات التواصل وحساباتنا</h3>
+                <div class="info-item">
+                    <span class="icon">📱</span>
+                    <div><strong>واتساب خدمة العملاء:</strong><br><span dir="ltr">+966 50 123 4567</span></div>
+                </div>
+                <div class="info-item">
+                    <span class="icon">📧</span>
+                    <div><strong>البريد الإلكتروني:</strong><br>support@leenabayas.sa</div>
+                </div>
+                <div class="info-item">
+                    <span class="icon">📍</span>
+                    <div><strong>الموقع:</strong><br>المملكة العربية السعودية - الرياض</div>
+                </div>
+                <div class="info-item">
+                    <span class="icon">⏰</span>
+                    <div><strong>أوقات العمل:</strong><br>يومياً من 10 صباحاً حتى 11 مساءً</div>
+                </div>
+
+                <div class="social-links">
+                    <a href="javascript:void(0)" onclick="alert('حساب انستقرام: @LeenAbayas_sa')">انستقرام @LeenAbayas_sa</a>
+                    <a href="javascript:void(0)" onclick="alert('حساب تيك توك: @Leen.Abayas')">تيك توك @Leen.Abayas</a>
+                    <a href="javascript:void(0)" onclick="alert('حساب سناب شات: LeenAbayas')">سناب شات LeenAbayas</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3>أرسلي لنا رسالة</h3>
+                <form onsubmit="sendMessage(event)">
+                    <input type="text" id="senderName" class="form-input" placeholder="الاسم الكريم" required>
+                    <input type="tel" id="senderPhone" class="form-input" placeholder="رقم الجوال (05xxxxxxxx)" required>
+                    <textarea id="senderMsg" class="form-input" rows="5" placeholder="اكتبي رسالتكِ أو استفساركِ هنا..." required></textarea>
+                    <button type="submit" class="send-btn">إرسال الرسالة ✨</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+    <div id="sideCart" class="side-cart">
+        <div class="cart-header">
+            <h3>سلة التسوق 🛒</h3>
+            <button class="close-cart" onclick="toggleCart()">✖</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <p><strong>المجموع: <span id="cartTotal">0</span> ر.س</strong></p>
+            <a href="payment.html" class="checkout-btn">إتمام الطلب</a>
+        </div>
+    </div>
+
+    <script>
+        var cart = JSON.parse(localStorage.getItem('leenCart')) || [];
+        var favorites = JSON.parse(localStorage.getItem('leenFavorites')) || [];
+
+        function copyCode() {
+            navigator.clipboard.writeText('LEEN');
+            alert('تم نسخ كود الخصم (LEEN) بنجاح! ✨');
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            var name = document.getElementById('senderName').value;
+            alert('شكراً لتواصلكِ معنا يا ' + name + ' 🤍 تم استلام رسالتكِ وسنرد عليكِ في أقرب وقت.');
+            e.target.reset();
+        }
+
+        function toggleCart() {
+            document.getElementById('sideCart').classList.toggle('open');
+            document.getElementById('cartOverlay').classList.toggle('show');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('leenCart', JSON.stringify(cart));
+            updateAllUI();
+        }
+
+        function updateAllUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            document.getElementById('favCount').innerText = favorites.length;
+            var div = document.getElementById('cartItems');
+            var totalSpan = document.getElementById('cartTotal');
+            if (cart.length === 0) {
+                div.innerHTML = '<p style="text-align:center; color:#888;">السلة فارغة حالياً</p>';
+                totalSpan.innerText = '0';
+                return;
+            }
+            var html = '';
+            var total = 0;
+            for (var i = 0; i < cart.length; i++) {
+                total += cart[i].price;
+                html += '<div class="cart-item"><div><strong>' + cart[i].name + '</strong><br><small>مقاس ' + cart[i].size + ' - ' + cart[i].price + ' ر.س</small></div><button class="remove-btn" onclick="removeFromCart(' + i + ')">حذف</button></div>';
+            }
+            div.innerHTML = html;
+            totalSpan.innerText = total;
+        }
+        updateAllUI();
+    </script>
+</body>
+</html>
+    </header>
